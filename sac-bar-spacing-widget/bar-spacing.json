@@ -1,0 +1,119 @@
+{
+  "id": "com.custom.barspacingchart",
+  "version": "1.0.0",
+  "name": "Balkendiagramm (variable Abstände)",
+  "description": "Balken-/Säulendiagramm, bei dem Abstand, Breite und Überlagerung je Kennzahl frei einstellbar sind.",
+  "newInstancePrefix": "BarSpacingChart",
+  "vendor": "Custom",
+  "eula": "",
+  "license": "",
+  "icon": "",
+  "supportsMobile": true,
+  "webcomponents": [
+    {
+      "kind": "main",
+      "tag": "com-custom-barspacing-chart",
+      "url": "/main.js",
+      "integrity": "",
+      "ignoreIntegrity": true
+    },
+    {
+      "kind": "styling",
+      "tag": "com-custom-barspacing-styling",
+      "url": "/styling.js",
+      "integrity": "",
+      "ignoreIntegrity": true
+    }
+  ],
+  "properties": {
+    "width": { "type": "integer", "default": 640 },
+    "height": { "type": "integer", "default": 400 },
+    "title": { "type": "string", "default": "", "description": "Diagrammtitel (leer = kein Titel)" },
+    "orientation": { "type": "string", "default": "vertical", "description": "vertical = Säulen, horizontal = Balken" },
+    "measureSettings": {
+      "type": "string",
+      "default": "[]",
+      "description": "JSON-Array je Kennzahl (Reihenfolge wie im Builder): {label, color, width, gap, overlay, showLabel}"
+    },
+    "defaultGap": { "type": "number", "default": 10, "description": "Standardabstand zwischen Balken in % der Balkenbreite" },
+    "categoryGap": { "type": "number", "default": 30, "description": "Abstand zwischen Kategorien in % der Kategoriebreite" },
+    "maxBarWidth": { "type": "number", "default": 60, "description": "Maximale Balkenbreite in px (0 = unbegrenzt)" },
+    "showDataLabels": { "type": "boolean", "default": true },
+    "showLegend": { "type": "boolean", "default": true },
+    "legendPosition": { "type": "string", "default": "bottom", "description": "top | bottom" },
+    "showGrid": { "type": "boolean", "default": true },
+    "decimals": { "type": "integer", "default": 1 },
+    "scale": { "type": "string", "default": "auto", "description": "auto | none | thousand | million | billion" },
+    "numberLocale": { "type": "string", "default": "de-DE" },
+    "fontSize": { "type": "integer", "default": 12 }
+  },
+  "methods": {
+    "setMeasureGap": {
+      "description": "Setzt den Abstand vor der Kennzahl (Index ab 0) in % der Balkenbreite. Negativ = Überlappung.",
+      "parameters": [
+        { "name": "index", "type": "integer", "description": "Index der Kennzahl (0 = erste)" },
+        { "name": "gap", "type": "number", "description": "Abstand in % der Balkenbreite" }
+      ]
+    },
+    "setMeasureWidth": {
+      "description": "Setzt die relative Breite der Kennzahl in % (100 = Standardbreite).",
+      "parameters": [
+        { "name": "index", "type": "integer", "description": "Index der Kennzahl" },
+        { "name": "width", "type": "number", "description": "Breite in %" }
+      ]
+    },
+    "setMeasureOverlay": {
+      "description": "Zeichnet die Kennzahl zentriert über dem vorherigen Balken.",
+      "parameters": [
+        { "name": "index", "type": "integer", "description": "Index der Kennzahl" },
+        { "name": "overlay", "type": "boolean", "description": "true = überlagern" }
+      ]
+    },
+    "setMeasureColor": {
+      "description": "Setzt die Farbe der Kennzahl (z. B. #1F4E79).",
+      "parameters": [
+        { "name": "index", "type": "integer", "description": "Index der Kennzahl" },
+        { "name": "color", "type": "string", "description": "Farbe als Hex-Wert" }
+      ]
+    },
+    "setMeasureSettings": {
+      "description": "Setzt alle Kennzahl-Einstellungen als JSON-String.",
+      "parameters": [ { "name": "settings", "type": "string", "description": "JSON-Array" } ]
+    },
+    "getMeasureSettings": {
+      "description": "Liefert alle Kennzahl-Einstellungen als JSON-String.",
+      "parameters": [],
+      "returnType": "string"
+    },
+    "setCategoryGap": {
+      "description": "Setzt den Abstand zwischen Kategorien in %.",
+      "parameters": [ { "name": "gap", "type": "number", "description": "Abstand in %" } ]
+    },
+    "getSelectedCategory": {
+      "description": "Beschriftung der zuletzt angeklickten Kategorie.",
+      "parameters": [],
+      "returnType": "string"
+    },
+    "getSelectedMeasure": {
+      "description": "Name der zuletzt angeklickten Kennzahl.",
+      "parameters": [],
+      "returnType": "string"
+    },
+    "getSelectedValue": {
+      "description": "Wert des zuletzt angeklickten Balkens.",
+      "parameters": [],
+      "returnType": "number"
+    }
+  },
+  "events": {
+    "onSelect": { "description": "Wird beim Klick auf einen Balken ausgelöst." }
+  },
+  "dataBindings": {
+    "dataBinding": {
+      "feeds": [
+        { "id": "dimensions", "description": "Dimensionen (Kategorieachse)", "type": "dimension" },
+        { "id": "measures", "description": "Kennzahlen", "type": "mainStructureMember" }
+      ]
+    }
+  }
+}
